@@ -1,7 +1,11 @@
 class EllipticCurve:
     def __init__(self, a: int, b: int, p: int) -> None:
-        self.a: int = a
-        self.b: int = b
+        if p <= 3:
+            raise ValueError("A modulusnak (p) 3-nál nagyobb prímszámnak kell lennie.")
+        if (4 * a**3 + 27 * b**2) % p == 0:
+            raise ValueError("A görbe szinguláris (4a^3 + 27b^2 ≡ 0 mod p).")
+        self.a: int = a % p
+        self.b: int = b % p
         self.p: int = p
 
     def is_on_curve(self, x: int | None, y: int | None) -> bool:
